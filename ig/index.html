@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dalí Ibarra · Tu seguro sin letra chiquita</title>
+<meta name="description" content="Guía para deducir tus gastos médicos, revisión de tu póliza y cotización de gastos médicos. Dalí Ibarra, agente de seguros GNP en Guadalajara.">
+<meta property="og:title" content="Dalí Ibarra · Tu seguro sin letra chiquita">
+<meta property="og:description" content="Deduce tus gastos médicos, revisa tu póliza o cotiza la tuya. Sin presión.">
+<meta property="og:image" content="https://dalifpibarra-png.github.io/seguros/ig/dali.jpg">
+<meta name="theme-color" content="#FFF4DC">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&display=swap">
+<!-- Página de enlace de la bio de Instagram (1 dic 2026). Empata con los reels: SAT (Quién soy, Deduce), PÓLIZA (Mito o verdad)
+     y cotizar gastos médicos. Marca de los reels: crema #FFF4DC, naranja #FF7A1A, Archivo Black + Instrument Serif.
+     Sin 3D ni librerías: carga rápido en el navegador de Instagram. Regalo primero (la guía SAT completa aquí), venta al final. -->
+<style>
+:root{--bg:#FFF4DC;--card:#FFFDF7;--ink:#1A1512;--mut:#6B5F55;--line:rgba(26,21,18,.12);--acc:#FF7A1A;--acc-ink:#A84A08;--ok:#2F7D52;--no:#B8402F;
+  --d:"Archivo Black","Arial Black",system-ui,sans-serif;--s:"Instrument Serif",Georgia,serif;--b:"Inter",system-ui,-apple-system,sans-serif;--r:22px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16110D;--card:#211A15;--ink:#F7EEDD;--mut:#B9AC9B;--line:rgba(247,238,221,.14);--acc:#FF8A33;--acc-ink:#FFB27A;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--b);
+  padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+main{max-width:520px;margin:0 auto;display:grid;gap:18px}
+a{color:inherit}
+.hero{display:grid;justify-items:center;text-align:center;gap:8px;padding-top:6px}
+.hero img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid var(--card);box-shadow:0 0 0 3px var(--acc)}
+.hero .tag{font:700 12px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--acc-ink)}
+h1{margin:4px 0 0;font:400 clamp(30px,9vw,40px)/.98 var(--d);letter-spacing:-.01em;text-wrap:balance}
+h1 em{font:italic 400 1.1em/1 var(--s);color:var(--acc)}
+.hero p{margin:2px 0 0;color:var(--mut);max-width:34ch}
+.camino{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:10px}
+.camino .n{font:700 12px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--acc-ink)}
+.camino h2{margin:0;font:400 25px/1.05 var(--d);text-wrap:balance}
+.camino h2 em{font:italic 400 1.12em/1 var(--s);color:var(--acc)}
+.camino p{margin:0;color:var(--mut)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 18px;border-radius:16px;text-decoration:none;font:700 16px/1.2 var(--b);
+  background:var(--acc);color:#1A1512;transition:transform .15s ease}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn svg{width:20px;height:20px;flex:none}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font:600 15px/1.3 var(--b);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;border-radius:8px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 24px/1 var(--b);color:var(--acc-ink)}
+details[open] summary::after{content:"−"}
+.guia{display:grid;gap:14px;margin-top:12px;font-size:15px}
+.guia h3{margin:0 0 4px;font:700 13px/1.2 var(--b);letter-spacing:.1em;text-transform:uppercase}
+.guia ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.guia .tope{background:var(--bg);border-radius:14px;padding:12px 14px}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lista li{display:flex;gap:10px;align-items:flex-start}
+.lista b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#1A1512;display:grid;place-items:center;font:400 13px/1 var(--d)}
+.mito{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:20px;display:grid;gap:8px}
+.mito .n{font:700 12px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.mito .cree{font:italic 400 24px/1.1 var(--s);position:relative;display:inline}
+.mito .cree s{text-decoration-color:var(--acc);text-decoration-thickness:4px}
+.mito .cifra{font:400 44px/1 var(--d);color:var(--acc);margin-top:6px}
+.mito small{opacity:.75}
+.quien{display:grid;gap:6px;text-align:center;padding:4px 6px}
+.quien h2{margin:0;font:italic 400 28px/1.1 var(--s)}
+.quien p{margin:0;color:var(--mut)}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:13.5px}
+.pasos div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 8px}
+.pasos b{display:block;font:400 22px/1 var(--d);color:var(--acc);margin-bottom:4px}
+footer{text-align:center;font-size:12.5px;color:var(--mut);display:grid;gap:6px;margin-top:6px}
+footer a{color:var(--mut)}
+/* movimiento: entrada escalonada; con «Reducir movimiento» solo aparece suave */
+.e{animation:sube .55s cubic-bezier(.2,.8,.2,1) both}
+.e:nth-child(2){animation-delay:.06s}.e:nth-child(3){animation-delay:.12s}.e:nth-child(4){animation-delay:.18s}.e:nth-child(5){animation-delay:.24s}.e:nth-child(6){animation-delay:.3s}
+@keyframes sube{from{transform:translateY(14px)}to{transform:none}}   /* sin opacidad: la página siempre se ve completa aunque la animación no corra */
+.hero img{animation:late 2.4s ease-in-out 1s 2}
+@keyframes late{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--acc) 35%,transparent)}}
+@media (prefers-reduced-motion:reduce){.e{animation:none}.hero img{animation:none}}
+</style></head>
+<body><main>
+
+<header class="hero e">
+  <img src="dali.jpg" alt="Dalí Ibarra" width="112" height="112">
+  <span class="tag">Dalí Ibarra · Finanzas y seguros</span>
+  <h1>Tu seguro, <em>sin letra chiquita</em></h1>
+  <p>Administrador financiero y agente de seguros GNP en Guadalajara. Escoge lo que viniste a buscar:</p>
+</header>
+
+<section class="camino e" id="sat">
+  <span class="n">Si viste «Deduce» o «Quién soy»</span>
+  <h2>Deduce tus <em>gastos médicos</em> en 3 pasos</h2>
+  <ol class="lista">
+    <li><b>1</b><span>Factura a <strong>tu RFC</strong>. Uso del CFDI: D01 médicos y hospital; D07 la prima del seguro.</span></li>
+    <li><b>2</b><span>Paga con tarjeta o transferencia. <strong>En efectivo no se deduce.</strong></span></li>
+    <li><b>3</b><span>En tu declaración de abril revisa que salgan en «deducciones personales».</span></li>
+  </ol>
+  <details>
+    <summary>Ver la guía completa</summary>
+    <div class="guia">
+      <div><h3>Qué se deduce (art. 151 LISR)</h3><ul>
+        <li>Consultas médicas, dentista, psicólogo y nutriólogo (con título profesional)</li>
+        <li>Hospital, análisis y estudios</li>
+        <li>Lentes graduados, hasta $2,500 por persona</li>
+        <li>La prima de tu seguro de gastos médicos</li></ul>
+        <p style="margin:6px 0 0">Tuyos, de tu pareja, tus hijos y tus papás, si ellos no tienen ingresos propios arriba de una UMA anual.</p></div>
+      <div><h3>Cuándo</h3><p style="margin:0">Cuenta lo que pagues del 1 de enero al 31 de diciembre. Se aplica en la declaración anual de abril.</p></div>
+      <div class="tope"><h3>Ojo con el tope</h3><p style="margin:0">Todas tus deducciones personales juntas: lo menor entre el 15 % de tus ingresos del año y 5 UMA anuales. Los gastos por incapacidad o discapacidad no entran en ese tope.</p></div>
+      <p style="margin:0;color:var(--mut);font-size:13.5px">Información general. Cuánto te regresan depende de tus ingresos y de lo que ya te retuvieron.</p>
+    </div>
+  </details>
+  <a class="btn" href="https://wa.me/523117408139?text=Hola%20Dal%C3%AD%2C%20vengo%20de%20Instagram%3A%20SAT.%20Quiero%20saber%20c%C3%B3mo%20deducir%20mis%20gastos%20m%C3%A9dicos%20en%20mi%20caso." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Dime cómo aplica en mi caso</a>
+</section>
+
+<section class="camino e" id="poliza">
+  <span class="n">Si ya tienes seguro</span>
+  <h2>Revisamos <em>tu póliza</em></h2>
+  <p>Casi nadie lee su carátula. Mándame una foto, tapando tus datos, y te digo:</p>
+  <ul class="lista">
+    <li><b>1</b><span>Tu suma asegurada y si alcanza</span></li>
+    <li><b>2</b><span>Tu deducible y coaseguro</span></li>
+    <li><b>3</b><span>Lo que quedó en el mínimo</span></li>
+    <li><b>4</b><span>Exclusiones y periodos de espera</span></li>
+  </ul>
+  <p style="font-size:14px">De GNP o de cualquier otra aseguradora.</p>
+  <a class="btn" href="https://wa.me/523117408139?text=Hola%20Dal%C3%AD%2C%20vengo%20de%20Instagram%3A%20P%C3%93LIZA.%20Quiero%20que%20revises%20mi%20seguro.%20Te%20mando%20foto%20de%20la%20car%C3%A1tula%20tapando%20mis%20datos." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Mandar mi carátula</a>
+</section>
+
+<section class="mito e" aria-label="Mito o verdad, caso 01">
+  <span class="n">Mito o verdad · Caso 01</span>
+  <span class="cree"><s>«Los seguros son solo para ricos»</s></span>
+  <span>Un evento en hospital privado cuesta en promedio</span>
+  <span class="cifra">$100,852</span>
+  <small>Promedio de un evento médico en hospital privado · AMIS 2026</small>
+</section>
+
+<section class="camino e" id="cotiza">
+  <span class="n">Si todavía no tienes</span>
+  <h2>¿Cuánto costaría <em>el tuyo</em>?</h2>
+  <p>Dime tu edad, tu ciudad y para quién es. Te mando opciones claras y tú decides, sin presión.</p>
+  <a class="btn" href="https://wa.me/523117408139?text=Hola%20Dal%C3%AD%2C%20vengo%20de%20Instagram.%20Quiero%20saber%20cu%C3%A1nto%20costar%C3%ADa%20mi%20seguro%20de%20gastos%20m%C3%A9dicos.%20Edad%3A%20__%20%C2%B7%20Ciudad%3A%20__%20%C2%B7%20Para%3A%20yo%20/%20mi%20familia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Quiero saber cuánto costaría</a>
+</section>
+
+<section class="quien e">
+  <h2>Así trabajamos</h2>
+  <div class="pasos"><div><b>1</b>Me escribes</div><div><b>2</b>Reviso tu caso</div><div><b>3</b>Tú decides</div></div>
+  <p style="margin-top:8px">Te contesto yo, por WhatsApp.</p>
+  <a class="btn sec" href="../" >Ver todo: vida, ahorro, casa, mascota y negocio</a>
+</section>
+
+<footer>
+  <span>Dalí Ibarra · Agente de seguros GNP · Guadalajara, Jalisco</span>
+  <span><a href="https://wa.me/523117408139?text=Hola%20Dal%C3%AD%2C%20vengo%20de%20Instagram." target="_blank" rel="noopener">WhatsApp 311 740 8139</a> · <a href="../privacidad.html">Aviso de privacidad</a></span>
+</footer>
+</main></body></html>

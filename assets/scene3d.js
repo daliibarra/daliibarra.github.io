@@ -4,7 +4,7 @@
 (function(){
   if(!window.THREE)return;
   var T=window.THREE,reduce=window.__motion==="off",soft=window.__motion==="soft";
-  var GOLD=0xF2B04F,TEAL=0x22A08C,DEEP=0x12332E,WHITE=0xE7F0ED;
+  var GOLD=0xFF8A33,TEAL=0xF3E3C3,DEEP=0x2A2019,WHITE=0xFFF4DC;
   function std(c,o){return new T.MeshStandardMaterial(Object.assign({color:c,roughness:.45,metalness:.15},o||{}));}
   function columns(group,years,pay,rows,rad0,scaleH){
     var n=years*rows,geo=new T.BoxGeometry(.4,1,.4);geo.translate(0,.5,0);
@@ -25,11 +25,11 @@
   function dome(group,r,color){var m=new T.Mesh(new T.IcosahedronGeometry(r,2),new T.MeshBasicMaterial({color:color,wireframe:true,transparent:true,opacity:.22}));group.add(m);
     var s=new T.Mesh(new T.SphereGeometry(r*.99,48,32),new T.MeshStandardMaterial({color:color,transparent:true,opacity:.06,roughness:.2}));group.add(s);return m;}
   function house(group){
-    var h=new T.Group(),body=new T.Mesh(new T.BoxGeometry(3,2,2.6),std(0xE7EDE9));body.position.y=1;h.add(body);
+    var h=new T.Group(),body=new T.Mesh(new T.BoxGeometry(3,2,2.6),std(0xF7EBD3));body.position.y=1;h.add(body);
     var roof=new T.Mesh(new T.ConeGeometry(2.6,1.5,4),std(GOLD,{roughness:.5}));roof.position.y=2.75;roof.rotation.y=Math.PI/4;h.add(roof);
     var door=new T.Mesh(new T.BoxGeometry(.6,1.1,.05),std(DEEP));door.position.set(0,.55,1.31);h.add(door);
-    [[-.9,1.2],[.9,1.2]].forEach(function(p){var w=new T.Mesh(new T.BoxGeometry(.55,.5,.05),new T.MeshStandardMaterial({color:0xFFE2A8,emissive:0xF2B04F,emissiveIntensity:.6}));w.position.set(p[0],p[1],1.31);h.add(w);});
-    var ground=new T.Mesh(new T.CylinderGeometry(4.2,4.2,.15,48),std(0x183A34));ground.position.y=-.08;h.add(ground);
+    [[-.9,1.2],[.9,1.2]].forEach(function(p){var w=new T.Mesh(new T.BoxGeometry(.55,.5,.05),new T.MeshStandardMaterial({color:0xFFE2A8,emissive:0xFF8A33,emissiveIntensity:.6}));w.position.set(p[0],p[1],1.31);h.add(w);});
+    var ground=new T.Mesh(new T.CylinderGeometry(4.2,4.2,.15,48),std(0x2E241D));ground.position.y=-.08;h.add(ground);
     group.add(h);return h;
   }
   function paw(group){
@@ -38,18 +38,18 @@
     p.position.y=2.4;group.add(p);return p;
   }
   function store(group){
-    var s=new T.Group(),b=new T.Mesh(new T.BoxGeometry(4.2,2.6,2.4),std(0xE7EDE9));b.position.y=1.3;s.add(b);
+    var s=new T.Group(),b=new T.Mesh(new T.BoxGeometry(4.2,2.6,2.4),std(0xF7EBD3));b.position.y=1.3;s.add(b);
     for(var i=0;i<7;i++){var st=new T.Mesh(new T.BoxGeometry(.6,.18,.9),std(i%2?WHITE:GOLD));st.position.set(-1.8+i*.6,2.45,1.55);st.rotation.x=.45;s.add(st);}
-    var win=new T.Mesh(new T.BoxGeometry(2.6,1.1,.05),new T.MeshStandardMaterial({color:0xBFE6DF,emissive:0x22A08C,emissiveIntensity:.35}));win.position.set(-.4,1.15,1.21);s.add(win);
+    var win=new T.Mesh(new T.BoxGeometry(2.6,1.1,.05),new T.MeshStandardMaterial({color:0xFFE7CF,emissive:0xF3E3C3,emissiveIntensity:.35}));win.position.set(-.4,1.15,1.21);s.add(win);
     var door=new T.Mesh(new T.BoxGeometry(.7,1.5,.05),std(DEEP));door.position.set(1.45,.75,1.21);s.add(door);
-    var ground=new T.Mesh(new T.CylinderGeometry(4.6,4.6,.15,48),std(0x183A34));ground.position.y=-.08;s.add(ground);
+    var ground=new T.Mesh(new T.CylinderGeometry(4.6,4.6,.15,48),std(0x2E241D));ground.position.y=-.08;s.add(ground);
     group.add(s);return s;
   }
   [].forEach.call(document.querySelectorAll("canvas[data-scene]"),function(cv){
     var r;try{r=new T.WebGLRenderer({canvas:cv,antialias:!window.__lowfx,alpha:true});}catch(e){return;}
     r.setPixelRatio(window.__dpr?window.__dpr():1);
     var mode=cv.dataset.scene,scene=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,100),root=new T.Group();scene.add(root);
-    scene.add(new T.AmbientLight(0xffffff,.55));var l=new T.DirectionalLight(0xffe2b0,.95);l.position.set(5,9,7);scene.add(l);var l2=new T.DirectionalLight(0x6fc2b6,.6);l2.position.set(-6,4,-5);scene.add(l2);
+    scene.add(new T.AmbientLight(0xffffff,.55));var l=new T.DirectionalLight(0xffe2b0,.95);l.position.set(5,9,7);scene.add(l);var l2=new T.DirectionalLight(0xffc38a,.6);l2.position.set(-6,4,-5);scene.add(l2);
     var anim=function(){},spinObj=root,camPos=[0,5,13],look=[0,1.8,0];
     if(mode==="vida"){anim=columns(root,40,5,4,4.2,4.2);var d=dome(root,6.2,TEAL);d.position.y=0;camPos=[0,6,15];look=[0,2.2,0];var a0=anim;anim=function(t){a0(t);d.rotation.y=t*.08;};}
     else if(mode==="ahorro"){anim=columns(root,36,10,5,3.6,5.5);camPos=[0,6.5,14];look=[0,2.6,0];}

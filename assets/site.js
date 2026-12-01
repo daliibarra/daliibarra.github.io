@@ -57,10 +57,10 @@
     var raw=max*1.04/4,e10=Math.pow(10,Math.floor(Math.log10(raw))),mm=raw/e10;var stp=(mm<=1?1:mm<=2?2:mm<=5?5:10)*e10;var ym=stp*Math.ceil(max*1.04/stp);var nt=Math.round(ym/stp);
     var X=function(i){return ml+(n===1?0:i*iw/(n-1));},Y=function(v){return mt+ih-(v/ym)*ih;};
     var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(cfg.title||"Gráfica")+'">';
-    for(var g=0;g<=nt;g++){var gv=stp*g,gy=Y(gv);svg+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+gy+'" y2="'+gy+'" style="stroke:var(--line)" stroke-width="1"/>';svg+='<text x="'+(ml-10)+'" y="'+(gy+4)+'" text-anchor="end" style="fill:var(--ink-3);font:12px IBM Plex Mono,monospace">'+(g===0?"$0":short(gv))+'</text>';}
+    for(var g=0;g<=nt;g++){var gv=stp*g,gy=Y(gv);svg+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+gy+'" y2="'+gy+'" style="stroke:var(--line)" stroke-width="1"/>';svg+='<text x="'+(ml-10)+'" y="'+(gy+4)+'" text-anchor="end" style="fill:var(--ink-3);font:12px Space Mono,monospace">'+(g===0?"$0":short(gv))+'</text>';}
     var step=Math.max(1,Math.ceil(n/8));
-    for(var i=0;i<n;i+=step){svg+='<text x="'+X(i)+'" y="'+(H-12)+'" text-anchor="middle" style="fill:var(--ink-3);font:12px IBM Plex Mono,monospace">'+xs[i]+'</text>';}
-    if((n-1)%step)svg+='<text x="'+X(n-1)+'" y="'+(H-12)+'" text-anchor="middle" style="fill:var(--ink-3);font:12px IBM Plex Mono,monospace">'+xs[n-1]+'</text>';
+    for(var i=0;i<n;i+=step){svg+='<text x="'+X(i)+'" y="'+(H-12)+'" text-anchor="middle" style="fill:var(--ink-3);font:12px Space Mono,monospace">'+xs[i]+'</text>';}
+    if((n-1)%step)svg+='<text x="'+X(n-1)+'" y="'+(H-12)+'" text-anchor="middle" style="fill:var(--ink-3);font:12px Space Mono,monospace">'+xs[n-1]+'</text>';
     if(cfg.xLabel)svg+='<text x="'+(W-mr)+'" y="'+(H-12)+'" text-anchor="start" dx="10" style="fill:var(--ink-3);font:12px Atkinson Hyperlegible,sans-serif">'+cfg.xLabel+'</text>';
     cfg.series.forEach(function(s,k){
       var d=s.values.map(function(v,i){return (i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1);}).join(" ");
@@ -71,7 +71,7 @@
     var ends=cfg.series.map(function(s){return {s:s,y:Y(s.values[n-1])};}).sort(function(a,b){return a.y-b.y;});
     for(var e=1;e<ends.length;e++){if(ends[e].y-ends[e-1].y<34)ends[e].y=ends[e-1].y+34;}
     ends.forEach(function(o){var v=o.s.values[n-1];svg+='<circle cx="'+X(n-1)+'" cy="'+Y(v)+'" r="5" style="fill:'+o.s.color+';stroke:var(--card)" stroke-width="2"/>';
-      svg+='<text x="'+(X(n-1)+12)+'" y="'+(o.y-2)+'" style="fill:var(--ink);font:600 13px IBM Plex Mono,monospace">'+short(v)+'</text><text x="'+(X(n-1)+12)+'" y="'+(o.y+13)+'" style="fill:var(--ink-3);font:12px Atkinson Hyperlegible,sans-serif">'+o.s.short+'</text>';});
+      svg+='<text x="'+(X(n-1)+12)+'" y="'+(o.y-2)+'" style="fill:var(--ink);font:600 13px Space Mono,monospace">'+short(v)+'</text><text x="'+(X(n-1)+12)+'" y="'+(o.y+13)+'" style="fill:var(--ink-3);font:12px Atkinson Hyperlegible,sans-serif">'+o.s.short+'</text>';});
     svg+='<line class="xh" x1="0" x2="0" y1="'+mt+'" y2="'+(mt+ih)+'" style="stroke:var(--ink-3)" stroke-width="1" stroke-dasharray="3 4" opacity="0"/>';
     cfg.series.forEach(function(s,k){svg+='<circle class="hd" data-k="'+k+'" r="6" style="fill:'+s.color+';stroke:var(--card)" stroke-width="2" opacity="0"/>';});
     svg+='<rect x="'+ml+'" y="'+mt+'" width="'+iw+'" height="'+ih+'" fill="transparent" class="hit"/></svg>';

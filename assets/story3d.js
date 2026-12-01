@@ -40,11 +40,11 @@
   function chapter(p,age){if(p>=.94)return 6;if(age>=99.5)return 5;if(age>=84)return 4;if(age>=64.5)return 3;if(age>=64)return 2;if(age>=38)return 1;return 0;}
 
   /* ---------- escena ---------- */
-  var scene=new T.Scene();scene.fog=new T.Fog(0x0B1A17,16,60);
+  var scene=new T.Scene();scene.fog=new T.Fog(0x1A1512,16,60);
   var cam=new T.PerspectiveCamera(38,1,0.1,200);
-  scene.add(new T.HemisphereLight(0xdff5ee,0x0b1a17,0.75));
+  scene.add(new T.HemisphereLight(0xfff1dc,0x1a1512,0.75));
   var key=new T.DirectionalLight(0xffe6c2,1.15);key.position.set(6,14,10);scene.add(key);
-  var rim=new T.DirectionalLight(0x6fc2b6,0.7);rim.position.set(-8,6,-10);scene.add(rim);
+  var rim=new T.DirectionalLight(0xffc38a,0.7);rim.position.set(-8,6,-10);scene.add(rim);
 
   var SP=0.56,AGES=[];for(var g=33;g<=100;g++)AGES.push(g);
   function X(a){return (a-33)*SP;}
@@ -54,14 +54,14 @@
   var HT=AGES.map(function(a){return H(value(a));});
   var cur=AGES.map(function(){return 0.02;});
   function lin(hex){return new T.Color(hex).convertSRGBToLinear();}
-  var cGold=lin(0xF2B04F),cTeal=lin(0x22A08C),cMint=lin(0x8FD3C5),cGhost=lin(0x183A34),cOut=lin(0xE8613C),tmp=new T.Object3D(),col=new T.Color();
+  var cGold=lin(0xFF8A33),cTeal=lin(0xF3E3C3),cMint=lin(0xFFD9B0),cGhost=lin(0x2E241D),cOut=lin(0xE8613C),tmp=new T.Object3D(),col=new T.Color();
 
-  var ground=new T.Mesh(new T.PlaneGeometry(140,40),new T.MeshStandardMaterial({color:lin(0x0E211D),roughness:1}));
+  var ground=new T.Mesh(new T.PlaneGeometry(140,40),new T.MeshStandardMaterial({color:lin(0x1E1712),roughness:1}));
   ground.rotation.x=-Math.PI/2;ground.position.set(X(66),0,0);scene.add(ground);
-  var grid=new T.GridHelper(140,140,0x2b5a51,0x173a34);grid.position.set(X(66),0.002,0);grid.material.transparent=true;grid.material.opacity=0.35;scene.add(grid);
+  var grid=new T.GridHelper(140,140,0x5a4433,0x2e241d);grid.position.set(X(66),0.002,0);grid.material.transparent=true;grid.material.opacity=0.35;scene.add(grid);
 
   // la línea dorada: el nivel de lo que pagó
-  var paidLine=new T.Mesh(new T.BoxGeometry(1,0.045,0.7),new T.MeshBasicMaterial({color:lin(0xF2B04F),transparent:true,opacity:0}));
+  var paidLine=new T.Mesh(new T.BoxGeometry(1,0.045,0.7),new T.MeshBasicMaterial({color:lin(0xFF8A33),transparent:true,opacity:0}));
   scene.add(paidLine);var HP=H(PAID);
 
   // etiquetas de edad en el piso
@@ -74,7 +74,7 @@
   for(var i=0;i<N;i++){var h=HT[31]*(0.35+Math.random()*0.65);start.push([X(64.5)+(Math.random()-.5)*.4,h,(Math.random()-.5)*.4]);
     var th=Math.random()*Math.PI*2;dir.push([Math.cos(th)*(1+Math.random()*3)+1.5,2+Math.random()*6,Math.sin(th)*(1+Math.random()*3)+2]);}
   pg.setAttribute("position",new T.BufferAttribute(pos,3));
-  var pm=new T.PointsMaterial({color:lin(0xF7C980),size:0.22,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending});
+  var pm=new T.PointsMaterial({color:lin(0xFFC38A),size:0.22,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending});
   var pts=new T.Points(pg,pm);scene.add(pts);
 
   /* ---------- HUD ---------- */
